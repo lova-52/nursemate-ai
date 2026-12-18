@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NurseMate AI - Cẩm Nang Y Tế, Sơ Cứu 115 & Trợ Lý Sức Khỏe</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nursemate: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(204, 251, 241, 0.85);
+        }
+        .pulse-emergency {
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.65); }
+            70% { box-shadow: 0 0 0 14px rgba(225, 29, 72, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+        }
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: #0f766e;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-nursemate-600 selection:text-white">
+
+    <!-- TOP STATUS & EMERGENCY STRIP -->
+    <div class="bg-slate-900 text-slate-200 text-xs py-2.5 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-nursemate-500 animate-ping"></span>
+                <span class="font-medium text-nursemate-200">NurseMate AI • Cẩm Nang Y Tế, Sơ Cứu 115 & Trợ Lý Thông Minh</span>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" onclick="toggleAudioAlert()" class="text-amber-300 hover:text-amber-200 font-semibold flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-lg border border-slate-700 transition-colors">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span id="audioBtnText">Còi Cảnh Báo</span>
+                </button>
+                <a href="tel:115" class="text-rose-300 hover:text-rose-200 font-bold flex items-center gap-1.5 bg-rose-950/90 hover:bg-rose-900 px-3 py-1 rounded-lg border border-rose-800 transition-colors">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Gọi 115</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN STICKY HEADER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-nursemate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <a href="#hero" class="flex items-center gap-3 shrink-0">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-nursemate-800 via-nursemate-600 to-teal-400 flex items-center justify-center text-white text-xl shadow-lg shadow-nursemate-600/25">
+                        <i class="fa-solid fa-user-nurse"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-nursemate-900 via-nursemate-700 to-teal-500 bg-clip-text text-transparent">NurseMate</span>
+                            <span class="bg-nursemate-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded-md">AI</span>
+                        </div>
+                        <span class="hidden sm:block text-[11px] font-semibold text-slate-400 tracking-wider uppercase">Cẩm Nang & Trợ Lý Điều Dưỡng</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-600">
+                    <a href="#tools" class="hover:text-nursemate-700 transition-colors">Công cụ sức khỏe</a>
+                    <a href="#handbook" class="hover:text-nursemate-700 transition-colors">Cẩm nang</a>
+                    <a href="#media-gallery" class="hover:text-nursemate-700 transition-colors">Video & Âm thanh</a>
+                    <a href="#ai-assistant" class="text-nursemate-800 bg-nursemate-50 hover:bg-nursemate-100 px-3.5 py-1.5 rounded-full border border-nursemate-200 transition-colors">
+                        <i class="fa-solid fa-robot mr-1 text-nursemate-600"></i> AI & NotebookLM
+                    </a>
+                    <a href="#deploy-guide" class="hover:text-nursemate-700 transition-colors">Xuất bản</a>
+                </nav>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="openEmergencyModal('cpr')" class="pulse-emergency flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-rose-600/30 transition-all">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>CẤP CỨU 115</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="py-12 sm:py-16 bg-gradient-to-b from-nursemate-50/80 via-white to-slate-50 border-b border-nursemate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-nursemate-100 text-nursemate-800 text-xs font-bold border border-nursemate-200">
+                        <i class="fa-solid fa-heart-pulse text-nursemate-600"></i>
+                        <span>Hỗ Trợ Y Tế Nhanh • Sơ Cứu 115 • Trợ Lý AI</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+                        Cẩm Nang Y Tế & Trợ Lý Sức Khỏe <span class="bg-gradient-to-r from-nursemate-800 via-nursemate-600 to-teal-500 bg-clip-text text-transparent">NurseMate AI</span>
+                    </h1>
+                    <p class="text-sm sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        Tra cứu nhanh quy trình sơ cứu 115, kiểm tra chỉ số sức khỏe hằng ngày, xem video và âm thanh trị liệu, trò chuyện với trợ lý điều dưỡng AI tùy chỉnh phong cách hoặc mở nguồn tài liệu NotebookLM.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <button type="button" onclick="openEmergencyModal('cpr')" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-kit-medical"></i> Hướng Dẫn Sơ Cứu 115
+                        </button>
+                        <a href="#ai-assistant" class="px-5 py-3 rounded-2xl bg-nursemate-700 hover:bg-nursemate-800 text-white font-bold text-sm shadow-md transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-user-nurse"></i> Hỏi NurseMate AI
+                        </a>
+                        <a href="#handbook" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm border border-slate-200 transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-book-medical text-nursemate-600"></i> Xem Cẩm Nang
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <button type="button" onclick="openEmergencyModal('cpr')" class="p-3.5 bg-white rounded-2xl border border-slate-200 hover:border-rose-300 text-left transition-all shadow-sm">
+                            <div class="text-rose-600 font-extrabold text-xs uppercase">Khẩn cấp</div>
+                            <div class="font-bold text-slate-900 text-sm mt-0.5">Ép tim CPR</div>
+                        </button>
+                        <button type="button" onclick="openEmergencyModal('stroke')" class="p-3.5 bg-white rounded-2xl border border-slate-200 hover:border-amber-300 text-left transition-all shadow-sm">
+                            <div class="text-amber-700 font-extrabold text-xs uppercase">Thần kinh</div>
+                            <div class="font-bold text-slate-900 text-sm mt-0.5">Đột quỵ F.A.S.T</div>
+                        </button>
+                        <button type="button" onclick="openEmergencyModal('choking')" class="p-3.5 bg-white rounded-2xl border border-slate-200 hover:border-nursemate-400 text-left transition-all shadow-sm">
+                            <div class="text-nursemate-700 font-extrabold text-xs uppercase">Đường thở</div>
+                            <div class="font-bold text-slate-900 text-sm mt-0.5">Hóc dị vật</div>
+                        </button>
+                        <button type="button" onclick="openEmergencyModal('burns')" class="p-3.5 bg-white rounded-2xl border border-slate-200 hover:border-orange-300 text-left transition-all shadow-sm">
+                            <div class="text-orange-700 font-extrabold text-xs uppercase">Da & Mô</div>
+                            <div class="font-bold text-slate-900 text-sm mt-0.5">Sơ cứu bỏng</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RIGHT HERO CARD: REAL-TIME ECG & HEART SOUND -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card p-6 rounded-3xl shadow-xl border border-nursemate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-heart-pulse text-rose-500"></i>
+                                <span>Mô Phỏng Nhịp Tim Sinh Lý (ECG)</span>
+                            </h2>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">72 BPM</span>
+                        </div>
+
+                        <canvas id="ecgCanvas" class="w-full h-36 bg-slate-950 rounded-2xl shadow-inner border border-slate-800"></canvas>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-100 p-3.5 rounded-2xl">
+                            <div>
+                                <span class="font-semibold text-slate-800">Tín hiệu mô phỏng:</span> Nhịp xoang đều tham khảo
+                            </div>
+                            <button type="button" onclick="toggleHeartSound()" class="px-3.5 py-1.5 bg-nursemate-600 hover:bg-nursemate-700 text-white font-bold rounded-xl transition-colors inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i> Nghe nhịp tim
+                            </button>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900 flex items-start gap-2.5">
+                            <i class="fa-solid fa-triangle-exclamation text-rose-600 mt-0.5 shrink-0"></i>
+                            <div>
+                                <b>Lưu ý y tế:</b> Công cụ hỗ trợ tra cứu và sơ cứu ban đầu. Khi có dấu hiệu đau ngực dữ dội, khó thở, co giật hoặc bất tỉnh, hãy gọi ngay <b>115</b>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEALTH TOOLS SECTION (BMI, HYDRATION, SYMPTOM CHECKLIST) -->
+    <section id="tools" class="py-16 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-nursemate-600 font-bold text-xs uppercase tracking-wider">Tự Theo Dõi Hằng Ngày</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Bộ Công Cụ Sức Khỏe Tương Tác</h2>
+                <p class="text-slate-600 text-sm mt-2">Tính chỉ số BMI, ước lượng lượng nước cần uống mỗi ngày và sàng lọc nhanh dấu hiệu sức khỏe.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Tool 1: BMI Calculator -->
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-slate-900 text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-weight-scale text-nursemate-600"></i> Tính Chỉ Số BMI
+                            </h3>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-nursemate-100 text-nursemate-800">Thể trạng</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <label for="bmiWeight" class="block font-bold text-slate-700 mb-1">Cân nặng (kg)</label>
+                                <input id="bmiWeight" type="number" min="20" max="250" step="0.5" value="60" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900 focus:outline-none focus:border-nursemate-600">
+                            </div>
+                            <div>
+                                <label for="bmiHeight" class="block font-bold text-slate-700 mb-1">Chiều cao (cm)</label>
+                                <input id="bmiHeight" type="number" min="100" max="230" step="0.5" value="165" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900 focus:outline-none focus:border-nursemate-600">
+                            </div>
+                        </div>
+                        <button type="button" onclick="calculateBMI()" class="w-full py-2.5 px-4 rounded-xl bg-nursemate-700 hover:bg-nursemate-800 text-white font-bold text-xs transition-colors">
+                            Tính BMI & Gợi Ý Dinh Dưỡng
+                        </button>
+                    </div>
+                    <div id="bmiResult" class="p-4 rounded-2xl bg-white border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                        Nhấn nút để xem chỉ số BMI và lời khuyên dinh dưỡng tham khảo.
+                    </div>
+                </div>
+
+                <!-- Tool 2: Daily Water Intake -->
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-slate-900 text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-glass-water text-teal-600"></i> Nhu Cầu Nước Ngày
+                            </h3>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">Bù nước</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <label for="waterWeight" class="block font-bold text-slate-700 mb-1">Cân nặng (kg)</label>
+                                <input id="waterWeight" type="number" min="20" max="250" step="1" value="60" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900 focus:outline-none focus:border-teal-600">
+                            </div>
+                            <div>
+                                <label for="waterActivity" class="block font-bold text-slate-700 mb-1">Mức vận động</label>
+                                <select id="waterActivity" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900 focus:outline-none focus:border-teal-600">
+                                    <option value="low">Ít vận động / Văn phòng</option>
+                                    <option value="moderate" selected>Vận động vừa phải</option>
+                                    <option value="high">Tập luyện / Trời nóng nhiều</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="button" onclick="calculateWater()" class="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs transition-colors">
+                            Ước Lượng Lượng Nước Cần Uống
+                        </button>
+                    </div>
+                    <div id="waterResult" class="p-4 rounded-2xl bg-white border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                        Nhấn nút để tính lượng nước khuyến nghị mỗi ngày (ml và số ly 250ml).
+                    </div>
+                </div>
+
+                <!-- Tool 3: Symptom Checklist -->
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-slate-900 text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-rose-600"></i> Checklist Triệu Chứng
+                            </h3>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">Sàng lọc nhanh</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Chọn các biểu hiện đang gặp để nhận phân tầng mức độ lưu ý ban đầu:</p>
+                        <div class="space-y-2 text-xs text-slate-700">
+                            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                                <input type="checkbox" class="symp-check accent-rose-600" data-urgent="true">
+                                <span>Đau tức ngực, khó thở hoặc hụt hơi</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                                <input type="checkbox" class="symp-check accent-rose-600" data-urgent="true">
+                                <span>Méo miệng, yếu nửa người hoặc nói khó</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                                <input type="checkbox" class="symp-check accent-teal-600" data-urgent="false">
+                                <span>Sốt nhẹ đến vừa, đau họng hoặc mệt mỏi</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                                <input type="checkbox" class="symp-check accent-teal-600" data-urgent="false">
+                                <span>Đau đầu nhẹ, căng thẳng hoặc khó ngủ</span>
+                            </label>
+                        </div>
+                        <button type="button" onclick="evaluateSymptoms()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors">
+                            Đánh Giá Mức Độ Lưu Ý
+                        </button>
+                    </div>
+                    <div id="symptomResult" class="p-3.5 rounded-2xl bg-white border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                        Chưa chọn triệu chứng nào. Hãy tích chọn để kiểm tra sơ bộ.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HANDBOOK ARTICLES SECTION (SEARCH + CATEGORY FILTER + MODAL READER) -->
+    <section id="handbook" class="py-16 bg-nursemate-50/50 border-b border-nursemate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-nursemate-600 font-bold text-xs uppercase tracking-wider">Cẩm Nang Thực Hành</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Thư Viện Kiến Thức Y Tế & Điều Dưỡng</h2>
+                    <p class="text-slate-600 text-sm mt-1">Tìm kiếm theo từ khóa hoặc lọc theo nhóm chủ đề để xem hướng dẫn chi tiết.</p>
+                </div>
+                <div class="w-full lg:w-80 relative">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+                    <input id="handbookSearchInput" oninput="renderHandbookArticles()" type="text" placeholder="Tìm sốt, huyết áp, bỏng, giấc ngủ..." class="w-full bg-white border border-slate-300 rounded-2xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-nursemate-600">
+                </div>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div id="handbookCategories" class="flex flex-wrap gap-2 mb-8 text-xs font-bold">
+                <button type="button" data-cat="all" onclick="selectHandbookCategory('all')" class="cat-btn px-4 py-2 rounded-xl bg-nursemate-700 text-white">Tất cả</button>
+                <button type="button" data-cat="so-cuu" onclick="selectHandbookCategory('so-cuu')" class="cat-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Sơ cứu & Cấp cứu</button>
+                <button type="button" data-cat="dieu-duong" onclick="selectHandbookCategory('dieu-duong')" class="cat-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Chăm sóc tại nhà</button>
+                <button type="button" data-cat="dinh-duong" onclick="selectHandbookCategory('dinh-duong')" class="cat-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Dinh dưỡng & Hồi phục</button>
+                <button type="button" data-cat="tinh-than" onclick="selectHandbookCategory('tinh-than')" class="cat-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Giấc ngủ & Tâm thần</button>
+            </div>
+
+            <!-- Articles Grid -->
+            <div id="handbookGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- MEDIA & SOUND SECTION (VIDEO + RELAXATION AUDIO + SIREN) -->
+    <section id="media-gallery" class="py-16 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-nursemate-600 font-bold text-xs uppercase tracking-wider">Đa Phương Tiện Trực Quan</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Video Sơ Cứu & Âm Thanh Trị Liệu</h2>
+                <p class="text-slate-600 text-sm mt-2">Xem video thao tác sơ cứu chuẩn và sử dụng âm thanh hỗ trợ thư giãn hoặc báo động khẩn cấp.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+                <!-- Video Card -->
+                <div class="bg-slate-900 rounded-3xl p-6 text-white shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-circle-play text-rose-500"></i> Video Hướng Dẫn Sơ Cứu CPR
+                        </h3>
+                        <span class="text-xs bg-rose-950 text-rose-300 px-2.5 py-1 rounded-full border border-rose-800">HD Video</span>
+                    </div>
+                    <div class="relative aspect-video rounded-2xl overflow-hidden bg-black border border-slate-800 mb-4">
+                        <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/gDwt7dD3awc" title="CPR Emergency First Aid Guide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        * Video minh họa các bước kiểm tra và ép tim ngoài lồng ngực cơ bản. Khi có trường hợp ngừng thở hoặc ngừng tim, hãy gọi ngay 115.
+                    </p>
+                </div>
+
+                <!-- Audio Card -->
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 shadow-lg space-y-5">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-headphones text-nursemate-600"></i> Âm Thanh Thư Giãn & Cảnh Báo
+                        </h3>
+                        <p class="text-xs text-slate-500">Nghe âm thanh 432Hz, tiếng mưa nhẹ hỗ trợ hít thở hoặc bật còi cảnh báo khi cần hỗ trợ.</p>
+                    </div>
+
+                    <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-2">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+                            <span><i class="fa-solid fa-spa text-teal-600 mr-1"></i> Nhạc Sóng Não Thư Giãn (432Hz)</span>
+                            <span class="text-slate-400">Track 01</span>
+                        </div>
+                        <audio controls class="w-full h-9">
+                            <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=meditation-relaxing-music-116548.mp3" type="audio/mpeg">
+                            Trình duyệt không hỗ trợ phát âm thanh.
+                        </audio>
+                    </div>
+
+                    <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-2">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+                            <span><i class="fa-solid fa-cloud-rain text-nursemate-600 mr-1"></i> Tiếng Mưa Nhẹ Hỗ Trợ Bài Thở 4-7-8</span>
+                            <span class="text-slate-400">Track 02</span>
+                        </div>
+                        <audio controls class="w-full h-9">
+                            <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73367.mp3?filename=soft-rain-ambient-111154.mp3" type="audio/mpeg">
+                            Trình duyệt không hỗ trợ phát âm thanh.
+                        </audio>
+                    </div>
+
+                    <div class="p-4 bg-rose-50 rounded-2xl border border-rose-200 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="font-bold text-xs text-rose-900">Còi Báo Động Y Tế Khẩn Cấp</div>
+                            <div class="text-[11px] text-rose-700">Phát tín hiệu âm thanh cảnh báo để thu hút sự hỗ trợ xung quanh.</div>
+                        </div>
+                        <button type="button" onclick="toggleAudioAlert()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">
+                            <i class="fa-solid fa-bell mr-1"></i> Bật/Tắt Còi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI CHATBOT & NOTEBOOKLM INTEGRATION SECTION -->
+    <section id="ai-assistant" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-nursemate-300 text-xs font-bold uppercase tracking-widest bg-nursemate-950 px-3.5 py-1.5 rounded-full border border-nursemate-500/40">
+                    <i class="fa-solid fa-sparkles mr-1"></i> Trợ Lý Thông Minh & NotebookLM
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-3">
+                    NurseMate AI Chatbot & Khung Nhúng NotebookLM
+                </h2>
+                <p class="text-slate-400 mt-2 text-sm">
+                    Tùy chỉnh phong cách trả lời của NurseMate AI hoặc kết nối NotebookLM với preset prompt điều dưỡng sao chép một chạm.
+                </p>
+            </div>
+
+            <!-- Mode Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button type="button" id="tabBtnGemini" onclick="switchAITab('gemini')" class="px-6 py-3 rounded-2xl font-bold text-sm transition-all bg-nursemate-600 text-white shadow-lg">
+                    <i class="fa-solid fa-user-nurse mr-2"></i> NurseMate AI Chatbot
+                </button>
+                <button type="button" id="tabBtnNotebook" onclick="switchAITab('notebooklm')" class="px-6 py-3 rounded-2xl font-bold text-sm transition-all bg-slate-800 text-slate-300 hover:text-white border border-slate-700">
+                    <i class="fa-solid fa-book-bookmark mr-2"></i> NotebookLM & Preset Prompt
+                </button>
+            </div>
+
+            <!-- TAB 1: NURSEMATE AI CHATBOT -->
+            <div id="aiTabGemini" class="max-w-5xl mx-auto bg-slate-800 rounded-3xl border border-slate-700 shadow-2xl overflow-hidden flex flex-col">
+                <div class="bg-slate-800/95 p-4 border-b border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-nursemate-500 to-teal-400 flex items-center justify-center text-white text-lg">
+                            <i class="fa-solid fa-user-nurse"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm">NurseMate AI Assistant</h3>
+                            <span id="activePersonaBadge" class="text-xs text-teal-300">Chế độ: Điều Dưỡng Lâm Sàng • Phong cách: Bình tĩnh, rõ ràng, từng bước</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="toggleGeminiSettings()" class="text-xs text-teal-200 hover:text-white bg-teal-900/70 hover:bg-teal-800 border border-teal-700/60 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
+                            <i class="fa-solid fa-sliders"></i> Cá nhân hóa trả lời
+                        </button>
+                        <button type="button" onclick="clearChat()" class="text-xs text-slate-300 hover:text-white bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg transition-colors">
+                            Làm mới
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Personalization Settings Drawer -->
+                <div id="geminiSettingsPanel" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs space-y-4">
+                    <div class="grid sm:grid-cols-3 gap-3">
+                        <div>
+                            <label for="aiRoleSelect" class="block font-bold text-slate-300 mb-1">Vai trò hỗ trợ:</label>
+                            <select id="aiRoleSelect" onchange="updateGeminiPersonaBadge()" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-slate-100 focus:outline-none focus:border-nursemate-500">
+                                <option value="Điều Dưỡng Lâm Sàng">Điều Dưỡng Lâm Sàng</option>
+                                <option value="Điều Dưỡng Sơ Cứu & Cấp Cứu">Điều Dưỡng Sơ Cứu & Cấp Cứu</option>
+                                <option value="Tư Vấn Dinh Dưỡng & Hồi Phục">Tư Vấn Dinh Dưỡng & Hồi Phục</option>
+                                <option value="Chăm Sóc Gia Đình & Người Cao Tuổi">Chăm Sóc Gia Đình & Người Cao Tuổi</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="aiToneSelect" class="block font-bold text-slate-300 mb-1">Phong cách trả lời:</label>
+                            <select id="aiToneSelect" onchange="updateGeminiPersonaBadge()" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-slate-100 focus:outline-none focus:border-nursemate-500">
+                                <option value="Bình tĩnh, rõ ràng, từng bước">Bình tĩnh, rõ ràng, từng bước</option>
+                                <option value="Ngắn gọn, gạch đầu dòng khẩn cấp">Ngắn gọn, gạch đầu dòng khẩn cấp</option>
+                                <option value="Ấm áp, dễ hiểu cho người nhà">Ấm áp, dễ hiểu cho người nhà</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="aiAudienceSelect" class="block font-bold text-slate-300 mb-1">Đối tượng người bệnh:</label>
+                            <select id="aiAudienceSelect" onchange="updateGeminiPersonaBadge()" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-slate-100 focus:outline-none focus:border-nursemate-500">
+                                <option value="Người trưởng thành & gia đình">Người trưởng thành & gia đình</option>
+                                <option value="Trẻ em / Phụ huynh">Trẻ em / Phụ huynh</option>
+                                <option value="Người lớn tuổi / Người chăm sóc">Người lớn tuổi / Người chăm sóc</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="aiCustomInstructionInput" class="block font-bold text-slate-300 mb-1">Quy tắc phản hồi riêng biệt:</label>
+                        <textarea id="aiCustomInstructionInput" rows="2" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-slate-100 focus:outline-none focus:border-nursemate-500">Luôn ưu tiên an toàn người bệnh, trình bày từng bước dễ làm theo tại nhà và khuyến nghị gọi 115 ngay khi có dấu hiệu nguy hiểm.</textarea>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="geminiSettingsStatus" class="text-emerald-400">Sẵn sàng áp dụng cấu hình riêng cho NurseMate AI.</span>
+                        <button type="button" onclick="saveGeminiCustomSettings()" class="px-4 py-2 bg-nursemate-600 hover:bg-nursemate-500 text-white font-bold rounded-xl transition-colors">
+                            Lưu Cấu Hình
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Prompts -->
+                <div class="px-6 pt-3 pb-2.5 bg-slate-800/70 border-b border-slate-700/70 flex flex-wrap gap-2">
+                    <button type="button" onclick="fillQuickPrompt('Người nhà bị chóng mặt, vã mồ hôi lạnh và khó thở nhẹ cần xử trí bước đầu thế nào trước khi gọi 115?')" class="text-[11px] bg-slate-700/90 hover:bg-slate-700 text-teal-200 px-3 py-1.5 rounded-full border border-slate-600 transition-colors">
+                        Chóng mặt + khó thở nhẹ
+                    </button>
+                    <button type="button" onclick="fillQuickPrompt('Hướng dẫn chăm sóc và hạ sốt an toàn tại nhà khi sốt 38.8°C.')" class="text-[11px] bg-slate-700/90 hover:bg-slate-700 text-teal-200 px-3 py-1.5 rounded-full border border-slate-600 transition-colors">
+                        Chăm sóc sốt tại nhà
+                    </button>
+                    <button type="button" onclick="fillQuickPrompt('Khi nào cần gọi cấp cứu 115 ngay lập tức?')" class="text-[11px] bg-slate-700/90 hover:bg-slate-700 text-rose-200 px-3 py-1.5 rounded-full border border-slate-600 transition-colors">
+                        Dấu hiệu gọi 115 ngay
+                    </button>
+                </div>
+
+                <!-- Chat History -->
+                <div id="chatMessages" class="h-80 p-6 overflow-y-auto space-y-4 scrollbar-thin">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-nursemate-600 flex items-center justify-center text-white text-sm shrink-0 mt-1">
+                            <i class="fa-solid fa-user-nurse"></i>
+                        </div>
+                        <div class="bg-slate-700/80 rounded-2xl p-4 max-w-2xl text-sm leading-relaxed border border-slate-600/50">
+                            <p class="font-semibold text-nursemate-300 mb-1">Xin chào! Tôi là NurseMate AI 👋</p>
+                            <p>Hãy mô tả triệu chứng hoặc câu hỏi chăm sóc sức khỏe của bạn. Bạn cũng có thể bấm <b>Cá nhân hóa trả lời</b> để điều chỉnh vai trò và phong cách phản hồi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="p-4 bg-slate-800 border-t border-slate-700">
+                    <form id="chatForm" onsubmit="handleChatSubmit(event)" class="flex gap-3">
+                        <input type="text" id="userInput" placeholder="Nhập câu hỏi sức khỏe hoặc triệu chứng cần tư vấn..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-nursemate-500 text-slate-100">
+                        <button type="submit" class="bg-gradient-to-r from-nursemate-600 to-teal-500 hover:opacity-95 text-white font-bold px-6 py-3 rounded-xl text-sm transition-all shrink-0">
+                            Gửi
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB 2: NOTEBOOKLM IFRAME & PRESET PROMPTS -->
+            <div id="aiTabNotebook" class="max-w-5xl mx-auto bg-slate-800 rounded-3xl border border-slate-700 shadow-2xl p-6 hidden space-y-6">
+                <div class="border-b border-slate-700 pb-4 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-book-medical text-teal-400"></i> Tích Hợp NotebookLM & Preset Prompt
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1">Cập nhật URL NotebookLM của bạn và sao chép nhanh mẫu prompt điều dưỡng để dán vào NotebookLM.</p>
+                    </div>
+                    <span id="notebookStatusToast" class="text-xs text-emerald-400 font-medium"></span>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4 text-xs">
+                        <div>
+                            <label for="notebookUrlInput" class="block font-bold text-slate-300 mb-1">1. Đường dẫn NotebookLM (HTTPS):</label>
+                            <input type="text" id="notebookUrlInput" value="https://notebooklm.google.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-teal-500">
+                        </div>
+
+                        <div>
+                            <label for="notebookFocusSelect" class="block font-bold text-slate-300 mb-1">2. Chọn preset prompt điều dưỡng:</label>
+                            <select id="notebookFocusSelect" onchange="syncNotebookPromptPreset()" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-teal-500">
+                                <option value="standard">Chuẩn điều dưỡng & bám sát nguồn tài liệu</option>
+                                <option value="triage">Ưu tiên phân tầng nguy cơ & sơ cứu ban đầu</option>
+                                <option value="caregiver">Hướng dẫn chăm sóc tại nhà cho người thân</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="notebookPromptInput" class="block font-bold text-slate-300 mb-1">3. Nội dung Prompt để sao chép:</label>
+                            <textarea id="notebookPromptInput" rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-teal-500">Bạn là Chuyên gia Điều Dưỡng Trưởng của NurseMate AI. Hãy trả lời ngắn gọn bằng tiếng Việt, bám sát nguồn tài liệu trong NotebookLM, nêu rõ bước xử lý an toàn và dấu hiệu cần gọi cấp cứu 115.</textarea>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="updateNotebookIframe()" class="flex-1 py-3 px-4 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl transition-colors">
+                                Cập Nhật Khung Nhúng
+                            </button>
+                            <button type="button" onclick="copyNotebookPrompt()" class="py-3 px-4 bg-slate-700 hover:bg-slate-600 text-teal-200 font-bold rounded-xl border border-slate-600 transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i> Copy Prompt
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-2xl border border-slate-700 p-3 min-h-[20rem] flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 pb-2 border-b border-slate-800">
+                            <span><i class="fa-solid fa-window-maximize text-teal-400 mr-1"></i> Khung Xem Trước NotebookLM</span>
+                            <a id="notebookExternalLink" href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">Mở tab mới <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                        <div class="flex-1 mt-2 rounded-xl overflow-hidden bg-slate-950">
+                            <iframe id="notebookIframe" src="https://notebooklm.google.com" class="w-full h-full min-h-[15rem] rounded-xl border-0"></iframe>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-2">
+                            Nếu trang đích chặn hiển thị trong iframe do chính sách bảo mật của trình duyệt, hãy bấm "Mở tab mới" và dán Prompt đã sao chép.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPLOYMENT & PUBLIC SHARING GUIDE (GITHUB PAGES, VERCEL, GRADIO, GOOGLE AI STUDIO) -->
+    <section id="deploy-guide" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-nursemate-600 font-bold text-xs uppercase tracking-wider">Công Khai Ứng Dụng</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Hướng Dẫn & Checklist Công Khai Đa Nền Tảng</h2>
+                <p class="text-slate-600 text-sm mt-2">Triển khai tệp <code>index.html</code> duy nhất lên GitHub Pages, Vercel, Gradio hoặc Google AI Studio.</p>
+            </div>
+
+            <!-- Public Readiness Checklist Box -->
+            <div class="bg-gradient-to-br from-slate-900 via-nursemate-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-nursemate-800 mb-10">
+                <div class="grid lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 text-teal-300 text-xs font-bold border border-teal-500/30">
+                            <i class="fa-solid fa-rocket"></i> Checklist Sẵn Sàng Công Khai
+                        </div>
+                        <h3 class="text-2xl font-extrabold">Kiểm Tra Trước Khi Chia Sẻ Đường Dẫn Công Khai</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Hoàn tất các bước kiểm tra dưới đây để đảm bảo nút gọi 115, modal sơ cứu, công cụ sức khỏe, đa phương tiện và khu vực AI/NotebookLM hoạt động ổn định trên thiết bị người dùng.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-slate-950/75 rounded-2xl p-5 border border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-teal-300"><i class="fa-solid fa-clipboard-check mr-1"></i> Mức độ hoàn tất</span>
+                            <span id="readinessScore" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-nursemate-900 text-nursemate-200 border border-nursemate-700">0/4 mục</span>
+                        </div>
+                        <div class="space-y-2 text-xs text-slate-300">
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="checkbox" class="pub-check mt-0.5 rounded accent-teal-500" onchange="updateReadinessChecklist()">
+                                <span>Đã kiểm tra nút <b>CẤP CỨU 115</b> và modal hướng dẫn sơ cứu.</span>
+                            </label>
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="checkbox" class="pub-check mt-0.5 rounded accent-teal-500" onchange="updateReadinessChecklist()">
+                                <span>Đã kiểm thử các công cụ BMI, lượng nước và checklist triệu chứng.</span>
+                            </label>
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="checkbox" class="pub-check mt-0.5 rounded accent-teal-500" onchange="updateReadinessChecklist()">
+                                <span>Đã kiểm tra video sơ cứu, đồ thị ECG và âm thanh trị liệu/cảnh báo.</span>
+                            </label>
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="checkbox" class="pub-check mt-0.5 rounded accent-teal-500" onchange="updateReadinessChecklist()">
+                                <span>Đã cấu hình persona NurseMate AI và đường dẫn/prompt NotebookLM.</span>
+                            </label>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800 flex gap-2">
+                            <input type="text" id="publicShareUrlInput" placeholder="Dán link xuất bản của bạn..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-teal-500">
+                            <button type="button" onclick="copyPublicShareLink()" class="px-3.5 py-2 bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs rounded-xl transition-colors shrink-0">
+                                Sao chép
+                            </button>
+                        </div>
+                        <div id="shareLinkStatus" class="text-[11px] text-emerald-400 min-h-[1rem]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Platform Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 hover:border-nursemate-500 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xl mb-3">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">1. GitHub Pages</h3>
+                        <ol class="text-xs text-slate-600 space-y-2 list-decimal pl-4">
+                            <li>Tạo repository mới và tải tệp <code>index.html</code> lên nhánh <code>main</code>.</li>
+                            <li>Vào <b>Settings</b> &rarr; <b>Pages</b>.</li>
+                            <li>Chọn nguồn deploy từ nhánh <code>main</code> rồi lưu.</li>
+                            <li>Nhận đường dẫn trang tĩnh công khai.</li>
+                        </ol>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-[11px] text-emerald-700 font-bold">✓ Lưu trữ web tĩnh miễn phí</div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 hover:border-nursemate-500 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center text-sm font-black mb-3">
+                            ▲
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">2. Vercel</h3>
+                        <ol class="text-xs text-slate-600 space-y-2 list-decimal pl-4">
+                            <li>Đăng nhập Vercel và chọn <b>Add New Project</b>.</li>
+                            <li>Import repository chứa tệp <code>index.html</code>.</li>
+                            <li>Giữ cấu hình mặc định cho dự án tĩnh và bấm <b>Deploy</b>.</li>
+                            <li>Chia sẻ liên kết HTTPS được cấp tự động.</li>
+                        </ol>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-[11px] text-emerald-700 font-bold">✓ Triển khai nhanh & SSL tự động</div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 hover:border-nursemate-500 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">3. Gradio / Spaces</h3>
+                        <ol class="text-xs text-slate-600 space-y-2 list-decimal pl-4">
+                            <li>Tạo Space hoặc ứng dụng Gradio mới.</li>
+                            <li>Nhúng tệp <code>index.html</code> qua thành phần <code>gr.HTML</code> hoặc Static Space.</li>
+                            <li>Kiểm tra hiển thị trên khung giao diện nhúng.</li>
+                            <li>Bật chế độ chia sẻ công khai của Space.</li>
+                        </ol>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-[11px] text-emerald-700 font-bold">✓ Phù hợp demo AI tương tác</div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 hover:border-nursemate-500 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg mb-3">
+                            <i class="fa-brands fa-google"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">4. Google AI Studio</h3>
+                        <ol class="text-xs text-slate-600 space-y-2 list-decimal pl-4">
+                            <li>Mở <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" class="text-nursemate-700 underline font-semibold">aistudio.google.com</a> và tạo dự án/ứng dụng mới.</li>
+                            <li>Nạp mã nguồn <code>index.html</code> và cấu hình chỉ dẫn điều dưỡng.</li>
+                            <li>Kiểm thử nút 115, công cụ sức khỏe, media và chat AI.</li>
+                            <li>Xuất bản hoặc chia sẻ liên kết ứng dụng theo thiết lập dự án.</li>
+                        </ol>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-[11px] text-emerald-700 font-bold">✓ Tích hợp luồng Gemini AI Studio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMERGENCY 115 & FIRST AID MODAL -->
+    <div id="emergencyModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-rose-200 space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-xl shadow-md">
+                        <i class="fa-solid fa-truck-medical"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-900">Cấp Cứu 115 & Hướng Dẫn Sơ Cứu Nhanh</h3>
+                        <p class="text-xs text-slate-500">Giữ bình tĩnh, gọi 115 sớm và thực hiện thao tác an toàn.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeEmergencyModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg" aria-label="Đóng modal">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Protocol Selector Tabs -->
+            <div class="flex flex-wrap gap-2 text-xs font-bold">
+                <button type="button" id="protoBtnCpr" onclick="selectFirstAidProtocol('cpr')" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white">Ép tim CPR</button>
+                <button type="button" id="protoBtnStroke" onclick="selectFirstAidProtocol('stroke')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Đột quỵ F.A.S.T</button>
+                <button type="button" id="protoBtnChoking" onclick="selectFirstAidProtocol('choking')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Hóc dị vật</button>
+                <button type="button" id="protoBtnBurns" onclick="selectFirstAidProtocol('burns')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Sơ cứu bỏng</button>
+            </div>
+
+            <div id="firstAidProtocolContent" class="bg-rose-50/70 border border-rose-100 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed"></div>
+
+            <!-- Location Helper for 115 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div>
+                    <div class="font-bold text-slate-800"><i class="fa-solid fa-location-dot text-rose-600 mr-1"></i> Tọa độ hỗ trợ đọc cho 115:</div>
+                    <div id="userLocationText" class="text-slate-600 mt-0.5">Nhấn "Lấy tọa độ" để xem vị trí hiện tại nếu cần cung cấp nhanh.</div>
+                </div>
+                <button type="button" onclick="detectUserLocation()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold shrink-0 transition-colors">
+                    Lấy tọa độ
+                </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <a href="tel:115" class="flex-1 py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-center text-sm shadow-lg transition-all">
+                    <i class="fa-solid fa-phone mr-1.5"></i> Gọi Ngay Tổng Đài 115
+                </a>
+                <button type="button" onclick="closeEmergencyModal()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HANDBOOK ARTICLE READER MODAL -->
+    <div id="articleModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-slate-800 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-nursemate-200 space-y-4 max-h-[88vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
+                <div>
+                    <span id="articleModalBadge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-nursemate-100 text-nursemate-800 mb-1"></span>
+                    <h3 id="articleModalTitle" class="font-extrabold text-xl text-slate-900"></h3>
+                </div>
+                <button type="button" onclick="closeArticleModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg" aria-label="Đóng bài viết">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="articleModalBody" class="text-sm text-slate-700 space-y-3 leading-relaxed"></div>
+            <div class="pt-3 border-t border-slate-100 flex justify-end">
+                <button type="button" onclick="closeArticleModal()" class="px-5 py-2.5 rounded-xl bg-nursemate-700 hover:bg-nursemate-800 text-white font-bold text-xs transition-colors">
+                    Đã hiểu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-3">
+            <div class="flex justify-center items-center gap-2 text-white font-bold text-lg">
+                <i class="fa-solid fa-user-nurse text-nursemate-500"></i>
+                <span>NurseMate AI</span>
+            </div>
+            <p class="max-w-2xl mx-auto text-slate-400">
+                Cẩm nang y tế, sơ cứu 115 và trợ lý sức khỏe thông minh tích hợp công cụ theo dõi, đa phương tiện và tùy chỉnh trợ lý AI.
+            </p>
+            <p class="text-slate-500">© 2026 NurseMate AI. Nội dung mang tính tham khảo hỗ trợ ban đầu, không thay thế chẩn đoán trực tiếp của bác sĩ.</p>
+        </div>
+    </footer>
+
+    <!-- APPLICATION SCRIPT -->
+    <script>
+        // =========================================================
+        // 1. REAL-TIME ECG CANVAS & WEB AUDIO SOUND ENGINE
+        // =========================================================
+        function drawECG() {
+            const canvas = document.getElementById('ecgCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Subtle grid lines
+            ctx.strokeStyle = 'rgba(20, 184, 166, 0.12)';
+            ctx.lineWidth = 1;
+            for (let gx = 0; gx < canvas.width; gx += 24) {
+                ctx.beginPath();
+                ctx.moveTo(gx, 0);
+                ctx.lineTo(gx, canvas.height);
+                ctx.stroke();
+            }
+            for (let gy = 0; gy < canvas.height; gy += 24) {
+                ctx.beginPath();
+                ctx.moveTo(0, gy);
+                ctx.lineTo(canvas.width, gy);
+                ctx.stroke();
+            }
+
+            // ECG trace
+            ctx.strokeStyle = '#14b8a6';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            const midY = canvas.height / 2;
+            ctx.moveTo(0, midY);
+
+            for (let i = 0; i < canvas.width; i += 2) {
+                let y = midY;
+                const cycle = i % 160;
+                if (cycle > 62 && cycle < 72) y -= 18;
+                else if (cycle >= 72 && cycle < 77) y += 8;
+                else if (cycle >= 77 && cycle < 87) y -= 44;
+                else if (cycle >= 87 && cycle < 96) y += 18;
+                else if (cycle >= 112 && cycle < 130) y -= 12;
+                ctx.lineTo(i, y);
+            }
+            ctx.stroke();
+        }
+        window.addEventListener('resize', drawECG);
+        drawECG();
+
+        let audioCtx = null;
+        let sirenOsc = null;
+        let sirenInterval = null;
+        let isSirenPlaying = false;
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function toggleAudioAlert() {
+            const ctxAudio = ensureAudioContext();
+            const btnText = document.getElementById('audioBtnText');
+
+            if (isSirenPlaying) {
+                if (sirenInterval) {
+                    clearInterval(sirenInterval);
+                    sirenInterval = null;
+                }
+                if (sirenOsc) {
+                    try { sirenOsc.stop(); sirenOsc.disconnect(); } catch (e) {}
+                    sirenOsc = null;
+                }
+                isSirenPlaying = false;
+                if (btnText) btnText.textContent = 'Còi Cảnh Báo';
+                return;
+            }
+
+            if (!ctxAudio) return;
+            sirenOsc = ctxAudio.createOscillator();
+            const gain = ctxAudio.createGain();
+            sirenOsc.type = 'sawtooth';
+
+            let highTone = false;
+            sirenOsc.frequency.setValueAtTime(620, ctxAudio.currentTime);
+            sirenInterval = setInterval(() => {
+                if (!isSirenPlaying || !sirenOsc || !audioCtx) return;
+                highTone = !highTone;
+                sirenOsc.frequency.exponentialRampToValueAtTime(highTone ? 920 : 620, audioCtx.currentTime + 0.25);
+            }, 380);
+
+            gain.gain.setValueAtTime(0.08, ctxAudio.currentTime);
+            sirenOsc.connect(gain);
+            gain.connect(ctxAudio.destination);
+            sirenOsc.start();
+            isSirenPlaying = true;
+            if (btnText) btnText.textContent = 'Tắt Còi';
+        }
+
+        function toggleHeartSound() {
+            const ctxAudio = ensureAudioContext();
+            if (!ctxAudio) return;
+            const now = ctxAudio.currentTime;
+
+            // Lub-dub double pulse
+            [0, 0.18].forEach((offset, idx) => {
+                const osc = ctxAudio.createOscillator();
+                const gain = ctxAudio.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(idx === 0 ? 115 : 95, now + offset);
+                osc.frequency.exponentialRampToValueAtTime(42, now + offset + 0.12);
+
+                gain.gain.setValueAtTime(0.25, now + offset);
+                gain.gain.exponentialRampToValueAtTime(0.005, now + offset + 0.13);
+
+                osc.connect(gain);
+                gain.connect(ctxAudio.destination);
+                osc.start(now + offset);
+                osc.stop(now + offset + 0.14);
+            });
+        }
+
+        // =========================================================
+        // 2. HEALTH CALCULATORS & SYMPTOM CHECKLIST
+        // =========================================================
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('bmiWeight')?.value);
+            const heightCm = parseFloat(document.getElementById('bmiHeight')?.value);
+            const resultEl = document.getElementById('bmiResult');
+            if (!resultEl) return;
+
+            if (!weight || !heightCm || weight <= 0 || heightCm <= 0) {
+                resultEl.innerHTML = '<span class="text-rose-600 font-bold">Vui lòng nhập cân nặng và chiều cao hợp lệ.</span>';
+                return;
+            }
+
+            const heightM = heightCm / 100;
+            const bmi = weight / (heightM * heightM);
+            const bmiRounded = bmi.toFixed(1);
+
+            let category = '';
+            let advice = '';
+            let badgeClass = 'bg-emerald-100 text-emerald-800';
+
+            if (bmi < 18.5) {
+                category = 'Thiếu cân';
+                advice = 'Nên tăng thêm bữa phụ giàu đạm, chất béo lành mạnh và khám dinh dưỡng nếu sụt cân không rõ nguyên nhân.';
+                badgeClass = 'bg-amber-100 text-amber-800';
+            } else if (bmi < 23) {
+                category = 'Bình thường (chuẩn châu Á)';
+                advice = 'Duy trì thực đơn cân bằng rau xanh, đạm nạc, ngũ cốc nguyên hạt và vận động đều đặn.';
+                badgeClass = 'bg-emerald-100 text-emerald-800';
+            } else if (bmi < 25) {
+                category = 'Thừa cân nhẹ';
+                advice = 'Giảm đồ ngọt, đồ chiên rán, tăng chất xơ và đi bộ nhanh 30 phút/ngày.';
+                badgeClass = 'bg-orange-100 text-orange-800';
+            } else {
+                category = 'Béo phì';
+                advice = 'Nên điều chỉnh chế độ ăn có kiểm soát, theo dõi huyết áp - đường huyết và tham khảo ý kiến bác sĩ.';
+                badgeClass = 'bg-rose-100 text-rose-800';
+            }
+
+            resultEl.innerHTML = `
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-extrabold text-slate-900 text-sm">BMI: ${bmiRounded}</span>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeClass}">${category}</span>
+                </div>
+                <p class="text-slate-600">${advice}</p>
+            `;
+        }
+
+        function calculateWater() {
+            const weight = parseFloat(document.getElementById('waterWeight')?.value);
+            const activity = document.getElementById('waterActivity')?.value || 'moderate';
+            const resultEl = document.getElementById('waterResult');
+            if (!resultEl) return;
+
+            if (!weight || weight <= 0) {
+                resultEl.innerHTML = '<span class="text-rose-600 font-bold">Vui lòng nhập cân nặng hợp lệ.</span>';
+                return;
+            }
+
+            let baseMl = weight * 33;
+            if (activity === 'high') baseMl += 500;
+            if (activity === 'low') baseMl -= 150;
+
+            const totalMl = Math.max(1200, Math.round(baseMl));
+            const totalLiters = (totalMl / 1000).toFixed(2);
+            const glasses = Math.round(totalMl / 250);
+
+            resultEl.innerHTML = `
+                <div class="font-extrabold text-slate-900 text-sm mb-1">Khuyến nghị: ~${totalLiters} lít (${totalMl} ml)/ngày</div>
+                <p class="text-slate-600">Tương đương khoảng <b>${glasses} ly (250ml)</b>. Nên chia nhỏ uống đều trong ngày, uống nhiều hơn khi ra nhiều mồ hôi.</p>
+            `;
+        }
+
+        function evaluateSymptoms() {
+            const checks = Array.from(document.querySelectorAll('.symp-check'));
+            const selected = checks.filter(c => c.checked);
+            const resultEl = document.getElementById('symptomResult');
+            if (!resultEl) return;
+
+            if (selected.length === 0) {
+                resultEl.innerHTML = 'Chưa chọn triệu chứng nào. Hãy tích chọn để kiểm tra sơ bộ.';
+                return;
+            }
+
+            const hasUrgent = selected.some(c => c.dataset.urgent === 'true');
+            if (hasUrgent) {
+                resultEl.innerHTML = `
+                    <div class="font-extrabold text-rose-700 mb-1"><i class="fa-solid fa- siren mr-1"></i> Dấu hiệu cần lưu ý khẩn cấp!</div>
+                    <p class="text-slate-700">Các biểu hiện bạn chọn có thể liên quan đến tình trạng cấp tính. Hãy cân nhắc gọi <b>115</b> hoặc đưa người bệnh đến cơ sở y tế gần nhất ngay lập tức.</p>
+                `;
+            } else {
+                resultEl.innerHTML = `
+                    <div class="font-extrabold text-nursemate-800 mb-1"><i class="fa-solid fa-circle-info mr-1"></i> Nhóm triệu chứng theo dõi tại nhà</div>
+                    <p class="text-slate-700">Nghỉ ngơi, bù đủ nước, đo thân nhiệt/huyết áp nếu cần và đi khám nếu triệu chứng kéo dài hoặc nặng hơn.</p>
+                `;
+            }
+        }
+
+        // =========================================================
+        // 3. HANDBOOK ARTICLES & MODAL READER
+        // =========================================================
+        const handbookArticles = [
+            {
+                id: 'cpr-guide',
+                category: 'so-cuu',
+                categoryLabel: 'Sơ cứu & Cấp cứu',
+                title: 'Ép tim ngoài lồng ngực (CPR) khi ngừng tuần hoàn',
+                summary: 'Nhận biết mất đáp ứng và thở ngáp cá, gọi 115 sớm và ép tim đúng vị trí giữa ngực.',
+                body: `
+                    <p><b>1. Đánh giá nhanh:</b> Lay nhẹ vai, gọi to xem người bệnh có phản ứng không và quan sát lồng ngực trong tối đa 10 giây.</p>
+                    <p><b>2. Kích hoạt 115:</b> Gọi 115 ngay và nhờ người xung quanh hỗ trợ tìm máy khử rung ngoài tự động (AED).</p>
+                    <p><b>3. Ép tim:</b> Đặt gót bàn tay ở giữa xương ức, tay kia đan lên trên, giữ thẳng khuỷu tay và ép đều với nhịp khoảng 100–120 lần/phút cho đến khi có hỗ trợ y tế.</p>
+                `
+            },
+            {
+                id: 'stroke-fast',
+                category: 'so-cuu',
+                categoryLabel: 'Sơ cứu & Cấp cứu',
+                title: 'Nhận biết sớm đột quỵ theo quy tắc F.A.S.T',
+                summary: 'Phát hiện nhanh lệch mặt, yếu tay chân, rối loạn lời nói và ghi nhận thời điểm khởi phát.',
+                body: `
+                    <p><b>Face (Mặt):</b> Quan sát khi cười hoặc nhe răng xem có méo miệng hay xệ một bên không.</p>
+                    <p><b>Arms (Tay):</b> Yêu cầu giơ cả hai tay lên cùng lúc, chú ý một tay bị hạ thấp hoặc khó giữ.</p>
+                    <p><b>Speech & Time (Lời nói & Thời gian):</b> Kiểm tra giọng nói có líu lưỡi, nói ngọng không; ghi lại giờ xuất hiện triệu chứng và gọi <b>115</b> ngay.</p>
+                `
+            },
+            {
+                id: 'fever-care',
+                category: 'dieu-duong',
+                categoryLabel: 'Chăm sóc tại nhà',
+                title: 'Chăm sóc và theo dõi người bị sốt an toàn',
+                summary: 'Nới lỏng quần áo, bù nước điện giải hợp lý và theo dõi nhiệt độ định kỳ.',
+                body: `
+                    <p><b>1. Môi trường & trang phục:</b> Cho người bệnh nằm ở phòng thoáng mát, mặc đồ mỏng thấm hút mồ hôi.</p>
+                    <p><b>2. Bù nước:</b> Uống từng ngụm nước lọc, nước trái cây loãng hoặc dung dịch bù điện giải theo hướng dẫn.</p>
+                    <p><b>3. Dấu hiệu cần đi khám:</b> Sốt cao kéo dài, li bì, lơ mơ, co giật, đau đầu dữ dội hoặc khó thở cần được thăm khám y tế sớm.</p>
+                `
+            },
+            {
+                id: 'burn-first-aid',
+                category: 'so-cuu',
+                categoryLabel: 'Sơ cứu & Cấp cứu',
+                title: 'Làm mát và xử trí vết bỏng nhiệt ban đầu',
+                summary: 'Làm mát dưới vòi nước sạch mát 15–20 phút và tránh các mẹo dân gian gây nhiễm trùng.',
+                body: `
+                    <p><b>1. Làm mát vùng bỏng:</b> Xả nước sạch mát nhẹ nhàng lên vết bỏng khoảng 15–20 phút để giảm tổn thương nhiệt sâu.</p>
+                    <p><b>2. Bảo vệ mô tổn thương:</b> Nhẹ nhàng tháo nhẫn, đồng hồ hoặc vật siết trước khi sưng nề; che phủ bằng gạc sạch không dính.</p>
+                    <p><b>3. Không bôi chất lạ:</b> Không chườm nước đá trực tiếp, không bôi kem đánh răng, dầu ăn hay nước mắm lên vết bỏng.</p>
+                `
+            },
+            {
+                id: 'recovery-nutrition',
+                category: 'dinh-duong',
+                categoryLabel: 'Dinh dưỡng & Hồi phục',
+                title: 'Nguyên tắc ăn uống dễ tiêu khi cơ thể đang hồi phục',
+                summary: 'Chia nhỏ bữa ăn, ưu tiên thực phẩm mềm dễ tiêu và cân bằng đạm - vitamin.',
+                body: `
+                    <p><b>1. Chia nhỏ bữa:</b> Ăn 5–6 bữa nhỏ trong ngày giúp giảm áp lực tiêu hóa khi người bệnh còn chán ăn hoặc mệt.</p>
+                    <p><b>2. Chọn thực phẩm phù hợp:</b> Ưu tiên cháo, súp, trứng, cá, đậu phụ, rau củ nấu chín mềm và trái cây ít chua.</p>
+                    <p><b>3. Cá nhân hóa theo bệnh nền:</b> Người có bệnh lý thận, đái tháo đường hoặc tăng huyết áp nên điều chỉnh khẩu phần theo tư vấn bác sĩ.</p>
+                `
+            },
+            {
+                id: 'sleep-hygiene',
+                category: 'tinh-than',
+                categoryLabel: 'Giấc ngủ & Tâm thần',
+                title: 'Vệ sinh giấc ngủ & bài thở 4-7-8 giảm căng thẳng',
+                summary: 'Tạo nhịp sinh học ổn định và thư giãn thần kinh trước giờ ngủ.',
+                body: `
+                    <p><b>1. Giờ giấc ổn định:</b> Đi ngủ và thức dậy vào khung giờ tương đương mỗi ngày, hạn chế màn hình sáng trước khi ngủ.</p>
+                    <p><b>2. Bài thở 4-7-8:</b> Hít vào nhẹ bằng mũi trong 4 giây, giữ hơi trong 7 giây và thở ra chậm rãi trong 8 giây, lặp lại 3–4 chu kỳ.</p>
+                    <p><b>3. Khi nào cần hỗ trợ chuyên sâu:</b> Mất ngủ kéo dài, lo âu hoặc căng thẳng ảnh hưởng sinh hoạt nhiều tuần nên trao đổi với chuyên gia y tế.</p>
+                `
+            }
+        ];
+
+        let currentHandbookCategory = 'all';
+
+        function selectHandbookCategory(cat) {
+            currentHandbookCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const isActive = btn.dataset.cat === cat;
+                btn.className = isActive
+                    ? 'cat-btn px-4 py-2 rounded-xl bg-nursemate-700 text-white'
+                    : 'cat-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+            });
+            renderHandbookArticles();
+        }
+
+        function renderHandbookArticles() {
+            const grid = document.getElementById('handbookGrid');
+            if (!grid) return;
+            const query = (document.getElementById('handbookSearchInput')?.value || '').trim().toLowerCase();
+
+            const filtered = handbookArticles.filter(art => {
+                const matchCat = currentHandbookCategory === 'all' || art.category === currentHandbookCategory;
+                const matchQuery = !query ||
+                    art.title.toLowerCase().includes(query) ||
+                    art.summary.toLowerCase().includes(query) ||
+                    art.categoryLabel.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-slate-500 border border-slate-200">Không tìm thấy bài viết phù hợp với từ khóa hoặc bộ lọc hiện tại.</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(art => `
+                <article class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-nursemate-400 shadow-sm flex flex-col justify-between transition-all">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-nursemate-100 text-nursemate-800 mb-3">${art.categoryLabel}</span>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">${art.title}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">${art.summary}</p>
+                    </div>
+                    <button type="button" onclick="openArticleModal('${art.id}')" class="mt-5 text-xs font-bold text-nursemate-700 hover:text-nursemate-900 inline-flex items-center gap-1.5">
+                        Đọc hướng dẫn đầy đủ <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        function openArticleModal(articleId) {
+            const art = handbookArticles.find(a => a.id === articleId);
+            const modal = document.getElementById('articleModal');
+            if (!art || !modal) return;
+            document.getElementById('articleModalBadge').textContent = art.categoryLabel;
+            document.getElementById('articleModalTitle').textContent = art.title;
+            document.getElementById('articleModalBody').innerHTML = art.body;
+            modal.classList.remove('hidden');
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('articleModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        renderHandbookArticles();
+
+        // =========================================================
+        // 4. EMERGENCY 115 & FIRST AID MODAL
+        // =========================================================
+        const firstAidProtocols = {
+            cpr: `
+                <p class="font-bold text-rose-900">Quy trình ép tim ngoài lồng ngực (CPR) cơ bản:</p>
+                <p>1. Đảm bảo an toàn hiện trường, lay gọi xem người bệnh có đáp ứng không và quan sát hơi thở.</p>
+                <p>2. Gọi ngay <b>115</b> và nhờ người xung quanh chuẩn bị máy khử rung AED nếu có.</p>
+                <p>3. Đặt người bệnh nằm ngửa trên nền cứng, đặt hai tay chồng lên nhau ở giữa xương ức, ép thẳng tay với nhịp khoảng 100–120 lần/phút.</p>
+            `,
+            stroke: `
+                <p class="font-bold text-amber-900">Nhận diện đột quỵ nhanh F.A.S.T:</p>
+                <p>1. <b>Face (Mặt):</b> Quan sát khi cười hoặc nhe răng xem miệng có bị méo hoặc xệ một bên không.</p>
+                <p>2. <b>Arms (Tay):</b> Yêu cầu giơ cả hai tay lên cao, xem có bên nào bị yếu liệt hoặc hạ thấp không.</p>
+                <p>3. <b>Speech & Time (Lời nói & Thời gian):</b> Kiểm tra xem nói có bị ngọng/khó nói không; ghi nhớ giờ khởi phát và gọi <b>115</b> ngay.</p>
+            `,
+            choking: `
+                <p class="font-bold text-nursemate-900">Xử trí hóc dị vật đường thở:</p>
+                <p>1. Nếu người bệnh còn tỉnh nhưng ho yếu, khó thở hoặc không nói được, luân phiên vỗ lưng giữa hai bả vai và ấn bụng đúng kỹ thuật.</p>
+                <p>2. Nếu người bệnh bất tỉnh hoặc ngừng thở, gọi <b>115</b> ngay và tiến hành ép tim ngoài lồng ngực.</p>
+            `,
+            burns: `
+                <p class="font-bold text-orange-900">Sơ cứu bỏng nhiệt an toàn:</p>
+                <p>1. Xả nước sạch mát nhẹ nhàng lên vùng bỏng khoảng 15–20 phút để làm mát mô tổn thương.</p>
+                <p>2. Tháo đồ trang sức/vật siết trước khi sưng nề; che phủ nhẹ nhàng bằng gạc sạch vô trùng.</p>
+                <p>3. Không chườm đá trực tiếp và không bôi kem đánh răng, dầu hay chất lạ lên vết bỏng.</p>
+            `
+        };
+
+        function openEmergencyModal(protocol = 'cpr') {
+            const modal = document.getElementById('emergencyModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            selectFirstAidProtocol(protocol);
+        }
+
+        function closeEmergencyModal() {
+            const modal = document.getElementById('emergencyModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function selectFirstAidProtocol(protocol) {
+            const contentEl = document.getElementById('firstAidProtocolContent');
+            if (contentEl && firstAidProtocols[protocol]) {
+                contentEl.innerHTML = firstAidProtocols[protocol];
+            }
+            const btnMap = {
+                cpr: 'protoBtnCpr',
+                stroke: 'protoBtnStroke',
+                choking: 'protoBtnChoking',
+                burns: 'protoBtnBurns'
+            };
+            Object.entries(btnMap).forEach(([key, id]) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                btn.className = key === protocol
+                    ? 'px-3.5 py-2 rounded-xl bg-rose-600 text-white'
+                    : 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200';
+            });
+        }
+
+        function detectUserLocation() {
+            const locEl = document.getElementById('userLocationText');
+            if (!locEl) return;
+            if (!navigator.geolocation) {
+                locEl.textContent = 'Trình duyệt không hỗ trợ định vị. Hãy đọc địa chỉ đường/số nhà cho tổng đài 115.';
+                return;
+            }
+            locEl.textContent = 'Đang lấy tọa độ...';
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude.toFixed(5);
+                    const lng = pos.coords.longitude.toFixed(5);
+                    locEl.textContent = `Tọa độ hiện tại: ${lat}, ${lng} (±${Math.round(pos.coords.accuracy)}m).`;
+                },
+                () => {
+                    locEl.textContent = 'Chưa thể lấy tọa độ. Vui lòng đọc địa chỉ chính xác cho tổng đài 115.';
+                },
+                { timeout: 8000 }
+            );
+        }
+
+        // =========================================================
+        // 5. NURSEMATE AI CHATBOT, PERSONALIZATION & NOTEBOOKLM
+        // =========================================================
+        let savedGeminiConfig = {
+            role: 'Điều Dưỡng Lâm Sàng',
+            tone: 'Bình tĩnh, rõ ràng, từng bước',
+            audience: 'Người trưởng thành & gia đình',
+            customInstruction: 'Luôn ưu tiên an toàn người bệnh, trình bày từng bước dễ làm theo tại nhà và khuyến nghị gọi 115 ngay khi có dấu hiệu nguy hiểm.'
+        };
+
+        function switchAITab(tab) {
+            const geminiTab = document.getElementById('aiTabGemini');
+            const notebookTab = document.getElementById('aiTabNotebook');
+            const btnGemini = document.getElementById('tabBtnGemini');
+            const btnNotebook = document.getElementById('tabBtnNotebook');
+
+            if (tab === 'gemini') {
+                geminiTab.classList.remove('hidden');
+                notebookTab.classList.add('hidden');
+                btnGemini.className = 'px-6 py-3 rounded-2xl font-bold text-sm transition-all bg-nursemate-600 text-white shadow-lg';
+                btnNotebook.className = 'px-6 py-3 rounded-2xl font-bold text-sm transition-all bg-slate-800 text-slate-300 hover:text-white border border-slate-700';
+            } else {
+                geminiTab.classList.add('hidden');
+                notebookTab.classList.remove('hidden');
+                btnNotebook.className = 'px-6 py-3 rounded-2xl font-bold text-sm transition-all bg-teal-600 text-white shadow-lg';
+                btnGemini.className = 'px-6 py-3 rounded-2xl font-bold text-sm transition-all bg-slate-800 text-slate-300 hover:text-white border border-slate-700';
+            }
+        }
+
+        function toggleGeminiSettings() {
+            const panel = document.getElementById('geminiSettingsPanel');
+            if (panel) panel.classList.toggle('hidden');
+        }
+
+        function updateGeminiPersonaBadge() {
+            const role = document.getElementById('aiRoleSelect')?.value || savedGeminiConfig.role;
+            const tone = document.getElementById('aiToneSelect')?.value || savedGeminiConfig.tone;
+            const badge = document.getElementById('activePersonaBadge');
+            if (badge) {
+                badge.textContent = `Chế độ: ${role} • Phong cách: ${tone}`;
+            }
+        }
+
+        function saveGeminiCustomSettings() {
+            savedGeminiConfig = {
+                role: document.getElementById('aiRoleSelect')?.value || savedGeminiConfig.role,
+                tone: document.getElementById('aiToneSelect')?.value || savedGeminiConfig.tone,
+                audience: document.getElementById('aiAudienceSelect')?.value || savedGeminiConfig.audience,
+                customInstruction: document.getElementById('aiCustomInstructionInput')?.value.trim() || savedGeminiConfig.customInstruction
+            };
+            updateGeminiPersonaBadge();
+            const statusEl = document.getElementById('geminiSettingsStatus');
+            if (statusEl) {
+                statusEl.textContent = `✓ Đã áp dụng cấu hình "${savedGeminiConfig.role}".`;
+            }
+            toggleGeminiSettings();
+        }
+
+        function fillQuickPrompt(text) {
+            const inputEl = document.getElementById('userInput');
+            if (inputEl) {
+                inputEl.value = text;
+                inputEl.focus();
+            }
+        }
+
+        async function callGeminiWithRetry(payload, maxRetries = 3) {
+            const apiKey = '';
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            let delayMs = 1000;
+
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok && attempt < maxRetries) {
+                        await new Promise(resolve => setTimeout(resolve, delayMs));
+                        delayMs *= 2;
+                        continue;
+                    }
+                    return await response.json();
+                } catch (err) {
+                    if (attempt < maxRetries) {
+                        await new Promise(resolve => setTimeout(resolve, delayMs));
+                        delayMs *= 2;
+                    } else {
+                        throw err;
+                    }
+                }
+            }
+        }
+
+        async function handleChatSubmit(e) {
+            e.preventDefault();
+            const inputEl = document.getElementById('userInput');
+            const userMsg = inputEl.value.trim();
+            if (!userMsg) return;
+
+            appendMessage('user', userMsg);
+            inputEl.value = '';
+            const loadingId = appendLoading();
+
+            try {
+                const systemPrompt = `Bạn là NurseMate AI - Trợ lý điều dưỡng y tế. Vai trò: ${savedGeminiConfig.role}. Phong cách: ${savedGeminiConfig.tone}. Đối tượng: ${savedGeminiConfig.audience}. Quy tắc: ${savedGeminiConfig.customInstruction} Trả lời bằng tiếng Việt và khuyến nghị gọi 115 khi có dấu hiệu khẩn cấp.`;
+                const payload = {
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                    contents: [{ role: 'user', parts: [{ text: userMsg }] }]
+                };
+
+                const data = await callGeminiWithRetry(payload);
+                removeLoading(loadingId);
+
+                const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (replyText) {
+                    appendMessage('model', replyText);
+                } else {
+                    appendMessage('model', 'NurseMate AI lưu ý: Hãy theo dõi sát triệu chứng, nghỉ ngơi hợp lý và gọi 115 nếu xuất hiện khó thở, đau ngực, lơ mơ hoặc yếu liệt đột ngột.');
+                }
+            } catch (err) {
+                removeLoading(loadingId);
+                appendMessage('model', 'NurseMate AI lưu ý: Hãy giữ người bệnh ở tư thế thoải mái, theo dõi nhịp thở và gọi 115 nếu tình trạng có dấu hiệu nguy hiểm.');
+            }
+        }
+
+        function appendMessage(role, text) {
+            const chatMessages = document.getElementById('chatMessages');
+            if (!chatMessages) return;
+            const isUser = role === 'user';
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `flex items-start gap-3 ${isUser ? 'flex-row-reverse' : ''}`;
+
+            const avatar = isUser
+                ? `<div class="w-8 h-8 rounded-full bg-slate-600 flex items-center justify-center text-white text-xs shrink-0 mt-1"><i class="fa-solid fa-user"></i></div>`
+                : `<div class="w-8 h-8 rounded-full bg-nursemate-600 flex items-center justify-center text-white text-xs shrink-0 mt-1"><i class="fa-solid fa-user-nurse"></i></div>`;
+
+            const safeHtml = String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\n/g, '<br>');
+
+            msgDiv.innerHTML = `
+                ${avatar}
+                <div class="${isUser ? 'bg-nursemate-600 text-white' : 'bg-slate-700/80 text-slate-100 border border-slate-600/50'} rounded-2xl p-4 max-w-xl text-sm leading-relaxed">
+                    ${safeHtml}
+                </div>
+            `;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function appendLoading() {
+            const chatMessages = document.getElementById('chatMessages');
+            const loadingId = 'loading-' + Date.now();
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = loadingId;
+            loadingDiv.className = 'flex items-start gap-3';
+            loadingDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-nursemate-600 flex items-center justify-center text-white text-xs shrink-0 mt-1"><i class="fa-solid fa-user-nurse"></i></div>
+                <div class="bg-slate-700/80 rounded-2xl p-4 text-slate-300 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-circle-notch animate-spin text-nursemate-400"></i>
+                    <span>NurseMate AI đang phản hồi...</span>
+                </div>
+            `;
+            chatMessages.appendChild(loadingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return loadingId;
+        }
+
+        function removeLoading(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function clearChat() {
+            const chatMessages = document.getElementById('chatMessages');
+            if (!chatMessages) return;
+            chatMessages.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-nursemate-600 flex items-center justify-center text-white text-sm shrink-0 mt-1"><i class="fa-solid fa-user-nurse"></i></div>
+                    <div class="bg-slate-700/80 rounded-2xl p-4 max-w-2xl text-sm leading-relaxed border border-slate-600/50">
+                        <p class="font-semibold text-nursemate-300">Đã làm mới cuộc trò chuyện với NurseMate AI.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateNotebookIframe() {
+            const rawUrl = document.getElementById('notebookUrlInput')?.value.trim() || '';
+            const iframe = document.getElementById('notebookIframe');
+            const extLink = document.getElementById('notebookExternalLink');
+            const statusEl = document.getElementById('notebookStatusToast');
+
+            if (!rawUrl || (!rawUrl.startsWith('https://') && !rawUrl.startsWith('http://'))) {
+                if (statusEl) statusEl.textContent = 'Vui lòng nhập liên kết bắt đầu bằng https:// hoặc http://.';
+                return;
+            }
+
+            if (iframe) iframe.src = rawUrl;
+            if (extLink) extLink.href = rawUrl;
+            if (statusEl) statusEl.textContent = '✓ Đã cập nhật liên kết NotebookLM.';
+        }
+
+        function syncNotebookPromptPreset() {
+            const focus = document.getElementById('notebookFocusSelect')?.value;
+            const promptInput = document.getElementById('notebookPromptInput');
+            if (!promptInput) return;
+
+            if (focus === 'triage') {
+                promptInput.value = 'Bạn là Điều Dưỡng Sơ Cứu của NurseMate AI. Dựa vào nguồn NotebookLM, hãy nêu dấu hiệu nguy hiểm cần gọi 115 trước, sau đó hướng dẫn bước sơ cứu ban đầu rõ ràng, an toàn.';
+            } else if (focus === 'caregiver') {
+                promptInput.value = 'Bạn là Điều Dưỡng Chăm Sóc Gia Đình của NurseMate AI. Hãy giải thích dễ hiểu bằng tiếng Việt theo nguồn NotebookLM, nêu cách theo dõi, dinh dưỡng và lưu ý an toàn tại nhà.';
+            } else {
+                promptInput.value = 'Bạn là Chuyên gia Điều Dưỡng Trưởng của NurseMate AI. Hãy trả lời ngắn gọn bằng tiếng Việt, bám sát nguồn tài liệu trong NotebookLM, nêu rõ bước xử lý an toàn và dấu hiệu cần gọi cấp cứu 115.';
+            }
+        }
+
+        function copyNotebookPrompt() {
+            const text = document.getElementById('notebookPromptInput')?.value || '';
+            const statusEl = document.getElementById('notebookStatusToast');
+            const helper = document.createElement('textarea');
+            helper.value = text;
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+                document.execCommand('copy');
+                if (statusEl) statusEl.textContent = '✓ Đã sao chép Prompt NotebookLM.';
+            } catch (e) {
+                if (statusEl) statusEl.textContent = 'Hãy sao chép thủ công nội dung Prompt.';
+            }
+            document.body.removeChild(helper);
+        }
+
+        // =========================================================
+        // 6. DEPLOYMENT CHECKLIST & SHARE LINK COPY
+        // =========================================================
+        function updateReadinessChecklist() {
+            const checks = document.querySelectorAll('.pub-check');
+            const total = checks.length;
+            let checkedCount = 0;
+            checks.forEach(c => { if (c.checked) checkedCount++; });
+            const scoreEl = document.getElementById('readinessScore');
+            if (scoreEl) {
+                scoreEl.textContent = `${checkedCount}/${total} mục`;
+            }
+        }
+
+        function copyPublicShareLink() {
+            const input = document.getElementById('publicShareUrlInput');
+            const statusEl = document.getElementById('shareLinkStatus');
+            const linkVal = input?.value.trim() || window.location.href;
+
+            const helper = document.createElement('textarea');
+            helper.value = linkVal;
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+                document.execCommand('copy');
+                if (statusEl) statusEl.textContent = `✓ Đã sao chép: ${linkVal}`;
+            } catch (e) {
+                if (statusEl) statusEl.textContent = 'Vui lòng sao chép thủ công đường dẫn.';
+            }
+            document.body.removeChild(helper);
+        }
+    </script>
+</body>
+</html>
